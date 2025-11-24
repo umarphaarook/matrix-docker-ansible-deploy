@@ -3,6 +3,13 @@
 ## Realms client support
 
 You can now deploy the [Realms](https://github.com/umarphaarook/realms) Matrix client via the new `matrix-client-realms` role. It pulls the [`umarphaarook/realms-app`](https://hub.docker.com/r/umarphaarook/realms-app) image (or self-builds it when necessary), wires it to Traefik and exposes the app at `realms.example.com` by default. See [Setting up Realms](docs/configuring-playbook-client-realms.md) for configuration details.
+# 2025-11-23
+
+## Matrix.to support
+
+The playbook now supports [Matrix.to](https://github.com/matrix-org/matrix.to) — a simple URL redirection service which powers [matrix.to](https://matrix.to).
+
+To learn more, see our [Setting up Matrix.to](docs/configuring-playbook-matrixto.md) documentation page.
 
 # 2025-11-09
 
