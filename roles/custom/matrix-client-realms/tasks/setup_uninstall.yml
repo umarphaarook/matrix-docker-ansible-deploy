@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2022 MDAD project contributors
+# SPDX-FileCopyrightText: 2022 Marko Weltzer
+# SPDX-FileCopyrightText: 2022 Sebastian Gumprich
+# SPDX-FileCopyrightText: 2022 Slavi Pantaleev
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+- name: Check existence of matrix-client-realms.service
+  ansible.builtin.stat:
+    path: "{{ devture_systemd_docker_base_systemd_path }}/matrix-client-realms.service"
+  register: matrix_client_realms_service_stat
+
+- when: matrix_client_realms_service_stat.stat.exists | bool
+  block:
+    - name: Ensure matrix-client-realms is stopped
+      ansible.builtin.service:
+        name: matrix-client-realms
+        state: stopped
+        enabled: false
+        daemon_reload: true
+
+    - name: Ensure matrix-client-realms.service doesn't exist
+      ansible.builtin.file:
+        path: "{{ devture_systemd_docker_base_systemd_path }}/matrix-client-realms.service"
+        state: absent
+
+    - name: Ensure Realms paths doesn't exist
+      ansible.builtin.file:
+        path: "{{ matrix_client_realms_data_path }}"
+        state: absent

@@ -30,6 +30,7 @@ Possibly outdated list of roles where self-building the Docker image is currentl
 - `matrix-client-element`
 - `matrix-client-hydrogen`
 - `matrix-client-cinny`
+- `matrix-client-realms`
 - `matrix-registration`
 - `matrix-coturn`
 - `matrix-corporal`

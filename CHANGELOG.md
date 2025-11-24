@@ -1,3 +1,9 @@
+# 2025-11-20
+
+## Realms client support
+
+You can now deploy the [Realms](https://github.com/umarphaarook/realms) Matrix client via the new `matrix-client-realms` role. It pulls the [`umarphaarook/realms-app`](https://hub.docker.com/r/umarphaarook/realms-app) image (or self-builds it when necessary), wires it to Traefik and exposes the app at `realms.example.com` by default. See [Setting up Realms](docs/configuring-playbook-client-realms.md) for configuration details.
+
 # 2025-11-09
 
 ## matrix-appservice-webhooks has been removed from the playbook

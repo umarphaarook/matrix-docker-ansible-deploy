@@ -349,6 +349,8 @@ devture_systemd_service_manager_services_list_auto: |
     +
     ([{'name': 'matrix-client-cinny.service', 'priority': 2000, 'groups': ['matrix', 'clients', 'cinny', 'client-cinny']}] if matrix_client_cinny_enabled else [])
     +
+    ([{'name': 'matrix-client-realms.service', 'priority': 2000, 'groups': ['matrix', 'clients', 'realms', 'client-realms']}] if matrix_client_realms_enabled else [])
+    +
     ([{'name': 'matrix-client-element.service', 'priority': 2000, 'groups': ['matrix', 'clients', 'element', 'client-element']}] if matrix_client_element_enabled else [])
     +
     ([{'name': 'matrix-client-hydrogen.service', 'priority': 2000, 'groups': ['matrix', 'clients', 'hydrogen', 'client-hydrogen']}] if matrix_client_hydrogen_enabled else [])
@@ -4264,6 +4266,44 @@ matrix_client_cinny_self_check_validate_certificates: "{{ matrix_playbook_ssl_en
 ######################################################################
 #
 # /matrix-client-cinny
+#
+######################################################################
+
+######################################################################
+#
+# matrix-client-realms
+#
+######################################################################
+
+matrix_client_realms_enabled: false
+
+matrix_client_realms_docker_image_registry_prefix_upstream: "{{ matrix_container_global_registry_prefix_override if matrix_container_global_registry_prefix_override else matrix_client_realms_docker_image_registry_prefix_upstream_default }}"
+
+matrix_client_realms_container_image_self_build: "{{ matrix_architecture not in ['arm64', 'amd64'] }}"
+
+matrix_client_realms_container_http_host_bind_port: "{{ (matrix_playbook_service_host_bind_interface_prefix ~ '8083') if matrix_playbook_service_host_bind_interface_prefix else '' }}"
+
+matrix_client_realms_container_network: "{{ matrix_addons_container_network }}"
+
+matrix_client_realms_container_additional_networks: "{{ [matrix_playbook_reverse_proxyable_services_additional_network] if (matrix_client_realms_container_labels_traefik_enabled and matrix_playbook_reverse_proxyable_services_additional_network) else [] }}"
+
+matrix_client_realms_container_labels_traefik_enabled: "{{ matrix_playbook_reverse_proxy_type in ['playbook-managed-traefik', 'other-traefik-container'] }}"
+matrix_client_realms_container_labels_traefik_docker_network: "{{ matrix_playbook_reverse_proxyable_services_additional_network }}"
+matrix_client_realms_container_labels_traefik_entrypoints: "{{ traefik_entrypoint_primary }}"
+matrix_client_realms_container_labels_traefik_tls_certResolver: "{{ traefik_certResolver_primary }}"
+
+matrix_client_realms_container_labels_traefik_compression_middleware_enabled: "{{ matrix_playbook_reverse_proxy_traefik_middleware_compression_enabled }}"
+matrix_client_realms_container_labels_traefik_compression_middleware_name: "{{ matrix_playbook_reverse_proxy_traefik_middleware_compression_name if matrix_playbook_reverse_proxy_traefik_middleware_compression_enabled else '' }}"
+
+matrix_client_realms_scheme: "{{ 'https' if matrix_playbook_ssl_enabled else 'http' }}"
+
+matrix_client_realms_default_hs_url: "{{ matrix_homeserver_url }}"
+
+matrix_client_realms_self_check_validate_certificates: "{{ matrix_playbook_ssl_enabled }}"
+
+######################################################################
+#
+# /matrix-client-realms
 #
 ######################################################################
 
